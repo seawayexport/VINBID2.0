@@ -1,0 +1,585 @@
+<header class="header_top smart-scroll">
+<div class="top_bar">
+<a aria-label="Homepage" class="logo" href="https://bid.cars/en/" preload="yes">
+<img alt="BidCars" class="logo" height="39" src="https://bid.cars/images/logo.svg" width="182"/>
+</a>
+<div class="search cross_search">
+<div class="input_wrapper">
+<div class="type_selector">
+<a class="current active" data-target="archive" href="#">Current</a>
+<a class="archive" data-target="current" href="#" style="display:none">Archived</a>
+<img alt="Dropdown" class="arrow" height="7" src="https://bid.cars/img/upd/arrow_down.svg" width="11"/>
+</div>
+<input autocomplete="off" class="search_top" id="search_field" placeholder="Search for vehicle by Make, Model, Lot or VIN..." type="text"/>
+<span class="cont_search">0</span>
+<a class="search_submit" href="#" id="submit_search">
+<img alt="Search" class="arrw" height="24" src="https://bid.cars/img/upd/search.svg" width="24"/>
+</a>
+<div class="search-results">
+<ul>
+<li>
+<a href="https://bid.cars/en/search/results"></a>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<script>
+				if(localStorage.getItem('userName'))
+					document.write('<div class="buttons_right" id="not-logged-buttons" style="display: none;">');
+				else
+					document.write('<div class="buttons_right" id="not-logged-buttons">');
+			</script><div class="buttons_right" id="not-logged-buttons">
+<a class="header_btn" href="https://bid.cars/en/login" preload="no"><img alt="Log in" height="20" src="https://bid.cars/img/upd/log-in.svg" width="20"/> Log In</a>
+<a class="header_btn sign_up" href="https://bid.cars/en/signup" preload="no"><img alt="Sign up" height="20" src="https://bid.cars/img/upd/user-plus.svg" width="20"/> Sign Up</a>
+</div>
+<script>
+				if(localStorage.getItem('userName'))
+					document.write('<div class="buttons_right" id="logged-buttons">');
+				else
+					document.write('<div class="buttons_right" id="logged-buttons" style="display: none;">');
+			</script><div class="buttons_right" id="logged-buttons" style="display: none;">
+<ul>
+<li>
+<a class="header_btn user-buttons" href="https://bid.cars/en/user/increase-power" preload="yes"><img alt="Bidding power" height="20" src="https://bid.cars/img/upd/zap.svg" width="20"/> <span class="bidding_power_text">Bidding power:</span> <span id="user-bidding-power"><script>if(localStorage.getItem('userBiddingPower')){document.write(localStorage.getItem('userBiddingPower'));}</script></span></a>
+</li>
+<li class="dropdown_user">
+<script>if(localStorage.getItem('watchlistAuctionTime')){document.write('<a href="https://bid.cars/en/user/watchlist?c=' + localStorage.getItem('watchlistAuctionTime') + '" preload="yes" class="header_btn user-buttons watchlist-link">');}else{document.write('<a href="https://bid.cars/en/user/watchlist" preload="yes" class="header_btn user-buttons watchlist-link">');}</script><a class="header_btn user-buttons watchlist-link" href="https://bid.cars/en/user/watchlist?c=null" preload="yes"><img alt="XXXXXX XXXXXXX" height="20" id="user-button-img" src="https://bid.cars/img/upd/user.svg" width="20"/> <span id="user-button-name"><script>if(localStorage.getItem('userName')){document.write(localStorage.getItem('userName'));}</script></span> <img alt="Dropdown" class="arrw" height="7" src="https://bid.cars/img/upd/arrow_down.svg" width="11"/></a>
+<ul class="profile-dropdown">
+<li>
+<script>if(localStorage.getItem('watchlistAuctionTime')){document.write('<a href="https://bid.cars/en/user/watchlist?c=' + localStorage.getItem('watchlistAuctionTime') + '" class="watchlist-link">');}else{document.write('<a href="https://bid.cars/en/user/watchlist" class="watchlist-link">');}</script><a class="watchlist-link" href="https://bid.cars/en/user/watchlist?c=null">Watchlist <span id="user-watchlist-counter">(null)</span></a>
+</li>
+<li>
+<a href="https://bid.cars/en/user/watchlist/archived">Watchlist (Archived)</a>
+</li>
+<!--<li class="separated"><a href="https://bid.cars/en/user/increase-power">Increase Bidding Power</a></li><li><a href="https://bid.cars/en/user/deposit">Deposit Refund</a></li>-->
+<li class="separated">
+<a href="https://bid.cars/en/user/bids/current" preload="no">Current Bids <span id="user-current-bids-counter">(<script>if(localStorage.getItem('bidsActiveCounter')){document.write(localStorage.getItem('bidsActiveCounter'));}</script>)</span></a>
+</li>
+<li>
+<a href="https://bid.cars/en/user/bids/won" preload="no">Won Bids <span id="user-won-bids-counter">(<script>if(localStorage.getItem('bidsWonCounter')){document.write(localStorage.getItem('bidsWonCounter'));}</script>)</span></a>
+</li>
+<li>
+<a href="https://bid.cars/en/user/bids/lost" preload="no">Lost Bids</a>
+</li>
+<li class="separated">
+<a href="https://bid.cars/en/user/shipping" preload="no">Shipping <span id="user-shipping-counter">(<script>if(localStorage.getItem('shippingsCounter')){document.write(localStorage.getItem('shippingsCounter'));}</script>)</span></a>
+</li>
+<li class="separated">
+<a href="https://bid.cars/en/user/personal-information" preload="no">Personal Information</a>
+</li>
+<li>
+<a href="https://bid.cars/en/user/password" preload="no">Change password</a>
+</li>
+<li class="separated">
+<a class="logout" href="https://bid.cars/en/user/logout" preload="no">Log Out</a>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="menu_toggle">
+<input id="hamburger" type="checkbox"/>
+<label class="hamburger" for="hamburger">
+<span class="line"></span>
+<span class="line"></span>
+<span class="line"></span>
+</label>
+</div>
+</div>
+<div class="links_line">
+<nav class="navigation">
+<ul class="menu">
+<li class="child devided mega-menu">
+<a href="#">Search &amp; Bid <img alt="Dropdown" class="arrw" height="7" src="https://bid.cars/img/upd/arrow_down.svg" width="11"/>
+</a>
+<div class="dropdown">
+<ul>
+<li class="menu-item0">
+<div><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Search</a></div>
+</li>
+<li class="menu-item1">
+<a href="#">Featured</a>
+<div class="side-panel">
+<h3 style="display: none"><img alt="Back" class="arrw_back" height="7" src="https://bid.cars/img/upd/arrow_down.svg" width="11"/>Featured</h3>
+<div class="section">
+<div class="heading">Auction Type</div>
+<a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=Copart" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=Copart" preload="yes">Copart</a>
+<a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=IAAI" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=IAAI" preload="yes">IAAI</a>
+</div>
+<div class="section">
+<div class="heading">Status</div>
+<a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">All</a>
+<a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=Active&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=Active&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Opened Auction</a>
+<a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=Live&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=Live&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Live</a>
+<a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=Ended&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=Ended&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Finished Today</a>
+<a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=Fast-buy&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=Fast-buy&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Fast Buy</a>
+</div>
+<div class="section">
+<div class="heading">Vehicle Type</div>
+<a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;make=Muscle-Pony&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;make=Muscle-Pony&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Muscle / Pony cars</a>
+<a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;make=Supercars&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;make=Supercars&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Supercars</a>
+<a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=1990&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=1990&amp;auction-type=All" preload="yes">Classic Cars</a>
+</div>
+<div class="section">
+<div class="heading">Archived</div>
+<a data-sec-preload="https://bid.cars/app/search/archived/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/archived/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Archived Auctions</a>
+</div>
+</div>
+</li>
+<li class="menu-item2">
+<a href="#">Estimated cost</a>
+<div class="side-panel plain-list">
+<h3 style="display: none"><img alt="Back" class="arrw_back" height="7" src="https://bid.cars/img/upd/arrow_down.svg" width="11"/>Estimated cost</h3>
+<ul>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;estimated-max=2000" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;estimated-max=2000" preload="yes">Four Wheels to Start<br/>(to $2000)</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;estimated-min=2000&amp;estimated-max=5000" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;estimated-min=2000&amp;estimated-max=5000" preload="yes">Budget Racer<br/>(to $5000)</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;estimated-min=5000&amp;estimated-max=10000" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;estimated-min=5000&amp;estimated-max=10000" preload="yes">Golden Mean<br/>(to $10 000)</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;estimated-min=10000&amp;estimated-max=15000" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;estimated-min=10000&amp;estimated-max=15000" preload="yes">Style and Elegance<br/>(to $15 000)</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;estimated-min=15000&amp;estimated-max=20000" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;estimated-min=15000&amp;estimated-max=20000" preload="yes">Business Ride<br/>(to $20 000)</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;estimated-min=20000&amp;estimated-max=30000" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;estimated-min=20000&amp;estimated-max=30000" preload="yes">Prestige on Wheels<br/>(to $30 000)</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;estimated-min=30000&amp;estimated-max=50000" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;estimated-min=30000&amp;estimated-max=50000" preload="yes">Relaxed Luxury<br/>(to $50 000)</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;estimated-min=50000&amp;estimated-max=100000" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;estimated-min=50000&amp;estimated-max=100000" preload="yes">Living Room on Wheels<br/>(to $100 000)</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;estimated-min=100000&amp;estimated-max=200000" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;estimated-min=100000&amp;estimated-max=200000" preload="yes">Millionaire on Asphalt<br/>(to $200 000)</a></li>
+</ul>
+</div>
+</li>
+<li class="menu-item3">
+<a href="#">Engine size, type, horsepower</a>
+<div class="side-panel">
+<h3 style="display: none"><img alt="Back" class="arrw_back" height="7" src="https://bid.cars/img/upd/arrow_down.svg" width="11"/>Engine size, type, horsepower</h3>
+<div class="layout">
+<div class="section">
+<div class="heading">Type</div>
+<a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;fuel-type=Electric" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;fuel-type=Electric" preload="yes">Electric</a>
+<a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;fuel-type=Hybrid" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;fuel-type=Hybrid" preload="yes">Hybrid</a>
+<a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;fuel-type=Diesel" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;fuel-type=Diesel" preload="yes">Diesel</a>
+</div>
+<div class="section">
+<div class="heading">Engine type</div>
+<a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-type=I&amp;cylinders=3+Cyl" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-type=I&amp;cylinders=3+Cyl" preload="yes">I3</a>
+<a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-type=I&amp;cylinders=4+Cyl" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-type=I&amp;cylinders=4+Cyl" preload="yes">I4</a>
+<a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-type=I&amp;cylinders=5+Cyl" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-type=I&amp;cylinders=5+Cyl" preload="yes">I5</a>
+<a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-type=I&amp;cylinders=6+Cyl" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-type=I&amp;cylinders=6+Cyl" preload="yes">I6</a>
+<a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-type=V&amp;cylinders=4+Cyl" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-type=V&amp;cylinders=4+Cyl" preload="yes">V4</a>
+<a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-type=V&amp;cylinders=6+Cyl" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-type=V&amp;cylinders=6+Cyl" preload="yes">V6</a>
+<a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-type=V&amp;cylinders=8+Cyl" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-type=V&amp;cylinders=8+Cyl" preload="yes">V8</a>
+<a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-type=V&amp;cylinders=10+Cyl" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-type=V&amp;cylinders=10+Cyl" preload="yes">V10</a>
+<a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-type=V&amp;cylinders=12+Cyl" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-type=V&amp;cylinders=12+Cyl" preload="yes">V12</a>
+<a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-type=W&amp;cylinders=12+Cyl" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-type=W&amp;cylinders=12+Cyl" preload="yes">W12</a>
+<a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-type=B&amp;cylinders=4+Cyl" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-type=B&amp;cylinders=4+Cyl" preload="yes">B4</a>
+<a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-type=B&amp;cylinders=6+Cyl" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-type=B&amp;cylinders=6+Cyl" preload="yes">B6</a>
+</div>
+<div class="section">
+<div class="heading">Engine size (L)</div>
+<a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-size-to=2" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-size-to=2" preload="yes">Up to 2.0L</a>
+<a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-size-from=2.1&amp;engine-size-to=3" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-size-from=2.1&amp;engine-size-to=3" preload="yes">2.1L to 3.0L</a>
+<a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-size-from=3.1&amp;engine-size-to=4" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-size-from=3.1&amp;engine-size-to=4" preload="yes">3.1L to 4.0L</a>
+<a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-size-from=4.1&amp;engine-size-to=5" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-size-from=4.1&amp;engine-size-to=5" preload="yes">4.1L to 5.0L</a>
+<a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-size-from=5.1" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-size-from=5.1" preload="yes">Over 5.0L</a>
+</div>
+<div class="section">
+<div class="heading">Horsepower (HP)</div>
+<a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-hp-to=100" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-hp-to=100" preload="yes">Up to 100 HP</a>
+<a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-hp-from=101&amp;engine-hp-to=200" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-hp-from=101&amp;engine-hp-to=200" preload="yes">101 to 200 HP</a>
+<a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-hp-from=201&amp;engine-hp-to=300" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-hp-from=201&amp;engine-hp-to=300" preload="yes">201 to 300 HP</a>
+<a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-hp-from=301&amp;engine-hp-to=400" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-hp-from=301&amp;engine-hp-to=400" preload="yes">301 to 400 HP</a>
+<a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-hp-from=401&amp;engine-hp-to=500" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-hp-from=401&amp;engine-hp-to=500" preload="yes">401 to 500 HP</a>
+<a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-hp-from=501&amp;engine-hp-to=600" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-hp-from=501&amp;engine-hp-to=600" preload="yes">501 to 600 HP</a>
+<a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-hp-from=600" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;engine-hp-from=600" preload="yes">Over 600 HP</a>
+</div>
+</div>
+</div>
+</li>
+<li class="menu-item4">
+<a href="#">Body style</a>
+<div class="side-panel plain-list">
+<h3 style="display: none"><img alt="Back" class="arrw_back" height="7" src="https://bid.cars/img/upd/arrow_down.svg" width="11"/>Body Style</h3>
+<ul>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;body-style=Sedan" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;body-style=Sedan" preload="yes">Sedan</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;body-style=SUV" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;body-style=SUV" preload="yes">SUV</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;body-style=Pickup" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;body-style=Pickup" preload="yes">Pickup</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;body-style=Hatchback" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;body-style=Hatchback" preload="yes">Hatchback / Lift back</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;body-style=Coupe" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;body-style=Coupe" preload="yes">Coupe</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;body-style=Minivan" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;body-style=Minivan" preload="yes">Minivan</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;body-style=Crossover" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;body-style=Crossover" preload="yes">Crossover</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;body-style=Convertible" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;body-style=Convertible" preload="yes">Kabriolet</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;body-style=Cargo-Van" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;body-style=Cargo-Van" preload="yes">Cargo Van</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;body-style=Wagon" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;body-style=Wagon" preload="yes">Kombi</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;body-style=Van" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;body-style=Van" preload="yes">Van</a></li>
+</ul>
+</div>
+</li>
+<li class="menu-item5">
+<a href="#">Popular makes</a>
+<div class="side-panel plain-list">
+<h3 style="display: none"><img alt="Back" class="arrw_back" height="7" src="https://bid.cars/img/upd/arrow_down.svg" width="11"/>Popular makes</h3>
+<ul>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Alfa+Romeo&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Alfa+Romeo&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Alfa Romeo</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Audi&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Audi&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Audi</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=BMW&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=BMW&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">BMW</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Chevrolet&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Chevrolet&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Chevrolet</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Chrysler&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Chrysler&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Chrysler</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Dodge&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Dodge&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Dodge</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Motorcycle&amp;make=Ducati&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Motorcycle&amp;make=Ducati&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Ducati</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Fiat&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Fiat&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Fiat</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Ford&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Ford&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Ford</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Honda&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Honda&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Honda</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Hyundai&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Hyundai&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Hyundai</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Infiniti&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Infiniti&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Infiniti</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Jaguar&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Jaguar&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Jaguar</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Jeep&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Jeep&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Jeep</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=KIA&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=KIA&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">KIA</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Land+Rover&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Land+Rover&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Land Rover</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Lexus&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Lexus&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Lexus</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Maserati&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Maserati&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Maserati</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Mazda&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Mazda&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Mazda</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Mercedes-Benz&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Mercedes-Benz&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Mercedes-Benz</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Mini&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Mini&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Mini</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Mitsubishi&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Mitsubishi&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Mitsubishi</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Nissan&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Nissan&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Nissan</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Porsche&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Porsche&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Porsche</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=RAM&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=RAM&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">RAM</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Subaru&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Subaru&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Subaru</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Tesla&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Tesla&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Tesla</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Toyota&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Toyota&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Toyota</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Volkswagen&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Volkswagen&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Volkswagen</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Volvo&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Volvo&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Volvo</a></li>
+</ul>
+</div>
+</li>
+<li class="menu-item6">
+<a href="#">Popular models</a>
+<div class="side-panel plain-list">
+<h3 style="display: none"><img alt="Back" class="arrw_back" height="7" src="https://bid.cars/img/upd/arrow_down.svg" width="11"/>Popular models</h3>
+<ul>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Alfa+Romeo&amp;model=Giulia&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Alfa+Romeo&amp;model=Giulia&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Alfa Romeo Giulia</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Alfa+Romeo&amp;model=Stelvio&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Alfa+Romeo&amp;model=Stelvio&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Alfa Romeo Stelvio</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Audi&amp;model=A3&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Audi&amp;model=A3&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Audi A3</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Audi&amp;model=A4&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Audi&amp;model=A4&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Audi A4</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Audi&amp;model=A5&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Audi&amp;model=A5&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Audi A5</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Audi&amp;model=A6&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Audi&amp;model=A6&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Audi A6</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Audi&amp;model=Q5&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Audi&amp;model=Q5&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Audi Q5</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Audi&amp;model=Q7&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Audi&amp;model=Q7&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Audi Q7</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=BMW&amp;model=3+Series&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=BMW&amp;model=3+Series&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">BMW 3 Series</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=BMW&amp;model=5+Series&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=BMW&amp;model=5+Series&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">BMW 5 Series</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=BMW&amp;model=M3&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=BMW&amp;model=M3&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">BMW M3</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=BMW&amp;model=X3&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=BMW&amp;model=X3&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">BMW X3</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=BMW&amp;model=X5&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=BMW&amp;model=X5&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">BMW X5</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Chevrolet&amp;model=Camaro&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Chevrolet&amp;model=Camaro&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Chevrolet Camaro</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Chevrolet&amp;model=Corvette&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Chevrolet&amp;model=Corvette&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Chevrolet Corvette</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Chrysler&amp;model=Pacifica&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Chrysler&amp;model=Pacifica&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Chrysler Pacifica</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Chrysler&amp;model=Town+and+Country&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Chrysler&amp;model=Town+and+Country&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Chrysler Town and Country</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Dodge&amp;model=Challenger&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Dodge&amp;model=Challenger&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Dodge Challenger</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Dodge&amp;model=Charger&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Dodge&amp;model=Charger&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Dodge Charger</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Ford&amp;model=Edge&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Ford&amp;model=Edge&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Ford Edge</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Ford&amp;model=Escape&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Ford&amp;model=Escape&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Ford Escape</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Ford&amp;model=F-150&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Ford&amp;model=F-150&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Ford F-150</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Ford&amp;model=Fusion&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Ford&amp;model=Fusion&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Ford Fusion</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Ford&amp;model=Mustang&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Ford&amp;model=Mustang&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Ford Mustang</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Jeep&amp;model=Cherokee&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Jeep&amp;model=Cherokee&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Jeep Cherokee</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Jeep&amp;model=Grand+Cherokee&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Jeep&amp;model=Grand+Cherokee&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Jeep Grand Cherokee</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Jeep&amp;model=Wrangler&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Jeep&amp;model=Wrangler&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Jeep Wrangler</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Mercedes-Benz&amp;model=C-Class&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Mercedes-Benz&amp;model=C-Class&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Mercedes-Benz C-Class</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Mercedes-Benz&amp;model=SL-Class&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Mercedes-Benz&amp;model=SL-Class&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Mercedes-Benz SL-Class</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Mini&amp;model=Cooper&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=Mini&amp;model=Cooper&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Mini Cooper</a></li>
+</ul>
+</div>
+</li>
+<li class="menu-item7">
+<a href="#">Loss type</a>
+<div class="side-panel plain-list">
+<h3 style="display: none"><img alt="Back" class="arrw_back" height="7" src="https://bid.cars/img/upd/arrow_down.svg" width="11"/>Loss Type</h3>
+<ul>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;loss-type=Mechanical" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;loss-type=Mechanical" preload="yes">Mechanical</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;loss-type=Hail" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;loss-type=Hail" preload="yes">Hail</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;loss-type=Fire" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;loss-type=Fire" preload="yes">Fire</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;loss-type=Water" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;loss-type=Water" preload="yes">Water</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;loss-type=Theft" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;loss-type=Theft" preload="yes">Theft</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;loss-type=Repossession" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;loss-type=Repossession" preload="yes">Repossession</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;loss-type=Vandalized" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;loss-type=Vandalized" preload="yes">Vandalized</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;loss-type=Biohazard" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All&amp;loss-type=Biohazard" preload="yes">Biohazard / chemical</a></li>
+</ul>
+</div></li>
+<li class="menu-item8 moved">
+<a href="#">Motorcycles and ATV</a>
+<div class="side-panel plain-list">
+<h3 style="display: none"><img alt="Back" class="arrw_back" height="7" src="https://bid.cars/img/upd/arrow_down.svg" width="11"/>Motorcycles and ATV</h3>
+<ul>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Motorcycle&amp;make=Aprilia&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Motorcycle&amp;make=Aprilia&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Aprilia</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Motorcycle&amp;make=BMW&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Motorcycle&amp;make=BMW&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">BMW</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Atv&amp;make=Can-Am&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Atv&amp;make=Can-Am&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Can-Am</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Motorcycle&amp;make=Ducati&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Motorcycle&amp;make=Ducati&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Ducati</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Motorcycle&amp;make=Harley-Davidson&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Motorcycle&amp;make=Harley-Davidson&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Harley-Davidson</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Motorcycle&amp;make=Honda&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Motorcycle&amp;make=Honda&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Honda</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Motorcycle&amp;make=Indian+Motorcycle+Co.&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Motorcycle&amp;make=Indian+Motorcycle+Co.&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Indian Motorcycle Co.</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Motorcycle&amp;make=KTM&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Motorcycle&amp;make=KTM&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">KTM</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;make=Kawasaki&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;make=Kawasaki&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Kawasaki</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Atv&amp;make=Polaris&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Atv&amp;make=Polaris&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Polaris</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Motorcycle&amp;make=Suzuki&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Motorcycle&amp;make=Suzuki&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Suzuki</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Motorcycle&amp;make=Triumph&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Motorcycle&amp;make=Triumph&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Triumph</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;make=Yamaha&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;make=Yamaha&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Yamaha</a></li>
+</ul>
+</div>
+</li>
+<li class="menu-item9">
+<a href="#">Personal Watercraft</a>
+<ul>
+<h3 style="display: none"><img alt="Back" class="arrw_back" height="7" src="https://bid.cars/img/upd/arrow_down.svg" width="11"/>Personal Watercraft</h3>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Personal-watercraft&amp;make=Bombardier&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Personal-watercraft&amp;make=Bombardier&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Bombardier</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Personal-watercraft&amp;make=Kawasaki&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Personal-watercraft&amp;make=Kawasaki&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Kawasaki</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Personal-watercraft&amp;make=Sea-Doo&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Personal-watercraft&amp;make=Sea-Doo&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Sea-Doo</a></li>
+<li><a data-sec-preload="https://bid.cars/app/search/request?search-type=filters&amp;status=All&amp;type=Personal-watercraft&amp;make=Yamaha&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Personal-watercraft&amp;make=Yamaha&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All" preload="yes">Yamaha</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<a href="https://bid.cars/en/status" preload="yes">Delivery Times</a>
+</li>
+<li class="child">
+<a href="#">
+<!--<span class="indicator"></span>--> How it works
+						<img alt="Dropdown" class="arrw" height="7" src="https://bid.cars/img/upd/arrow_down.svg" width="11"/>
+</a>
+<ul class="menu-dropdown-wide">
+<li>
+<a href="https://bid.cars/en/how-it-works" preload="yes">Before purchase</a>
+</li>
+<li>
+<a href="https://bid.cars/en/schedule" preload="yes">After purchase</a>
+</li>
+</ul>
+</li>
+<li>
+<a href="https://bid.cars/en/help" preload="yes">Help</a>
+</li>
+<li>
+<a href="https://bid.cars/en/about-us" preload="yes">About Us</a>
+</li>
+<li>
+<a href="https://bid.cars/en/contact" preload="yes">Contact</a>
+</li>
+<li class="child devided mega-menu">
+<div class="dropdown">
+<ul id="ul-user-menu-1">
+<li>
+<ul id="ul-user-menu-2" style="padding-bottom: 150px;">
+<h3 style="display: none"><img alt="Back" class="arrw_back" height="7" src="https://bid.cars/img/upd/arrow_down.svg" width="11"/> <span id="user-button-name-mobile-2"><script>if(localStorage.getItem('userName')){document.write(localStorage.getItem('userName'));}</script></span></h3>
+<li>
+<script>if(localStorage.getItem('watchlistAuctionTime')){document.write('<a href="https://bid.cars/en/user/watchlist?c=' + localStorage.getItem('watchlistAuctionTime') + '" class="watchlist-link">');}else{document.write('<a href="https://bid.cars/en/user/watchlist" class="watchlist-link">');}</script><a class="watchlist-link" href="https://bid.cars/en/user/watchlist?c=null">Watchlist (0)</a>
+</li>
+<li>
+<a href="https://bid.cars/en/user/watchlist/archived">Watchlist (Archived)</a>
+</li>
+<li class="separated">
+<a href="https://bid.cars/en/user/increase-power">Increase Bidding Power</a>
+</li>
+<li>
+<a href="https://bid.cars/en/user/deposit">Deposit Refund</a>
+</li>
+<li class="separated">
+<a href="https://bid.cars/en/user/bids/current">Current Bids</a>
+</li>
+<li>
+<a href="https://bid.cars/en/user/bids/won">Won Bids</a>
+</li>
+<li>
+<a href="https://bid.cars/en/user/bids/lost">Lost Bids</a>
+</li>
+<li class="separated">
+<a href="https://bid.cars/en/user/shipping">Shipping </a>
+</li>
+<li class="separated">
+<a href="https://bid.cars/en/user/personal-information">Personal Information</a>
+</li>
+<li>
+<a href="https://bid.cars/en/user/password">Change password</a>
+</li>
+<li class="separated">
+<a class="logout" href="https://bid.cars/en/user/logout">Log Out</a>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</nav>
+<ul class="quick_links">
+<li class="child no-mobile">
+<a href="#">Monday - Friday 10:00-22:00 CET <img alt="Dropdown" class="arrw" height="7" src="https://bid.cars/img/upd/arrow_down.svg" width="11"/>
+</a>
+<ul class="days">
+<li>
+<a href="#" style="cursor: default !important;">Monday <span>10:00-22:00 CET</span>
+</a>
+</li>
+<li>
+<a href="#" style="cursor: default !important;">Tuesday <span>10:00-22:00 CET</span>
+</a>
+</li>
+<li>
+<a href="#" style="cursor: default !important;">Wednesday <span>10:00-22:00 CET</span>
+</a>
+</li>
+<li>
+<a href="#" style="cursor: default !important;">Thursday <span>10:00-22:00 CET</span>
+</a>
+</li>
+<li>
+<a href="#" style="cursor: default !important;">Friday <span>10:00-22:00 CET</span>
+</a>
+</li>
+<li>
+<a href="#" style="cursor: default !important;">Saturday <span>Day off</span>
+</a>
+</li>
+<li>
+<a href="#" style="cursor: default !important;">Sunday <span>Day off</span>
+</a>
+</li>
+</ul>
+</li>
+<li class="child contacts-dropdown no-mobile">
+<a href="#">+48 726 099 099 <img alt="Dropdown" class="arrw" height="7" src="https://bid.cars/img/upd/arrow_down.svg" width="11"/>
+</a>
+<ul>
+<li>
+<a href="https://www.facebook.com/bidcarspl" target="_blank">
+<img alt="Facebook" src="https://bid.cars/images/contact/faceb.svg"/> Facebook </a>
+</li>
+<li>
+<a href="https://www.instagram.com/bidcars" target="_blank">
+<img alt="Instagram" src="https://bid.cars/images/contact/inst.svg"/> Instagram </a>
+</li>
+<li>
+<a href="#" id="header-email-link" target="_blank">
+<img alt="Email" src="https://bid.cars/images/contact/email.svg"/> After login </a>
+</li>
+<li>
+<a href="#" id="openChat" onclick="event.preventDefault(); window.scrollBy(0, 1); setTimeout(function() { Chatra('openChat'); }, 100);">
+<img alt="Live chat" src="https://bid.cars/images/contact/message.svg"/> Live chat </a>
+</li>
+</ul>
+</li>
+<li class="child">
+<a href="#"> <img alt="En" class="flag" height="20" src="https://bid.cars/img/upd/US.svg" width="20"/> English  <img alt="Dropdown" class="arrw" height="7" src="https://bid.cars/img/upd/arrow_down.svg" width="11"/>
+</a>
+<ul>
+<li>
+<a href="https://bid.cars/en/?setLang=en" rel="nofollow">
+<img alt="En" class="flag-img" height="20" loading="lazy" src="https://bid.cars/img/upd/US.svg" width="20"/> English </a>
+</li>
+<li>
+<a href="https://bid.cars/pl/?setLang=pl" rel="nofollow">
+<img alt="Pl" class="flag-img" height="20" loading="lazy" src="https://bid.cars/img/upd/PL.svg" width="20"/> Polski </a>
+</li>
+<li>
+<a href="https://bid.cars/ua/?setLang=ua" rel="nofollow">
+<img alt="Ua" class="flag-img" height="20" loading="lazy" src="https://bid.cars/img/upd/UA.svg" width="20"/> Українська </a>
+</li>
+<li>
+<a href="https://bid.cars/ru/?setLang=ru" rel="nofollow">
+<img alt="Ru" class="flag-img" height="20" loading="lazy" src="https://bid.cars/img/upd/RU.svg" width="20"/> Русский </a>
+</li>
+</ul>
+</li>
+</ul>
+<div class="mobile_menu">
+<script>
+				if(localStorage.getItem('userName'))
+					document.write('<div id="not-logged-buttons-mobile" style="display: none;">');
+				else
+					document.write('<div id="not-logged-buttons-mobile">');
+			</script><div id="not-logged-buttons-mobile">
+<ul>
+<li>
+<a class="header_btn" href="https://bid.cars/en/login"><img alt="Log in" src="https://bid.cars/img/upd/log-in.svg"/> Log In</a>
+</li>
+<li>
+<a class="header_btn sign_up" href="https://bid.cars/en/signup"><img alt="Sign up" src="https://bid.cars/img/upd/user-plus.svg"/> Sign Up</a>
+</li>
+</ul>
+</div>
+<script>
+				if(localStorage.getItem('userName'))
+					document.write('<div id="logged-buttons-mobile">');
+				else
+					document.write('<div id="logged-buttons-mobile" style="display: none;">');
+			</script><div id="logged-buttons-mobile" style="display: none;">
+<ul>
+<li>
+<a class="header_btn user-buttons" href="https://bid.cars/en/user/increase-power"><img alt="Bidding power" height="20" src="https://bid.cars/img/upd/zap.svg" width="20"/> <span class="bidding_power_text">Bidding power:</span> <span id="user-bidding-power-2"><script>if(localStorage.getItem('userBiddingPower')){document.write(localStorage.getItem('userBiddingPower'));}</script></span></a>
+</li>
+<li class="dropdown_user">
+<a class="header_btn user-buttons user-menu" href="https://bid.cars/en/user/watchlist">
+<img alt="XXXXXX XXXXXXX" height="20" id="user-button-img-mobile" src="https://bid.cars/img/upd/user.svg" width="20"/> <span id="user-button-name-mobile"><script>if(localStorage.getItem('userName')){document.write(localStorage.getItem('userName'));}</script></span> <!--<img src="https://bid.cars/img/upd/arrow_down.svg" class="arrw rotated" width="11" height="7" alt="Dropdown">-->
+</a>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div id="info-bar">
+<div class="info_bar" onclick="location.href='https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All'" style="cursor: pointer;">
+<span style="filter: blur(2px);">3 121 Auctions currently in progress <a href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All">Live Auctions</a></span>
+</div>
+</div>
+<script>
+			function formatNumber(num) {
+				return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+			}
+
+			function infoBarPaint() {
+				const infoBar = document.getElementById('info-bar');
+
+				if(localStorage.getItem('canDeposit') == 0) {
+					document.documentElement.style.setProperty('--bar-height', '36px');
+					infoBar.innerHTML = `
+						<div class="info_bar" style="padding: 7px 10px; background: #f68136 !important; cursor: pointer" onclick="location.href='https://bid.cars/en/user/personal-information'">
+							You account is not fully activated. Click here to resend your activation mail or verify your telephone number.
+						</div>
+					`;
+				} else if(localStorage.getItem('availablePowerInteger') == 0) {
+					document.documentElement.style.setProperty('--bar-height', '36px');
+					infoBar.innerHTML = `
+						<div class="info_bar" style="padding: 7px 10px; color:black; background: #f6cc35 !important; cursor: pointer" onclick="location.href='https://bid.cars/en/user/increase-power'">
+							You cannot make any bids now. Click here to add deposit and unblock bidding ability.
+						</div>
+					`;
+				} else if(localStorage.getItem('telephoneValid') == 0) {
+					document.documentElement.style.setProperty('--bar-height', '36px');
+					infoBar.innerHTML = `
+						<div class="info_bar" style="padding: 7px 10px; color:black; background: #76a0bc !important; cursor: pointer" onclick="location.href='https://bid.cars/en/user/personal-information'">
+							Your phone number requires verification. Go to the “Edit Profile” tab (click here) to verify it. This is necessary to receive notifications about the status of won vehicles.
+						</div>
+					`;
+				} else if(localStorage.getItem('liveAuctions') > 0) {
+					const serverTime = new Date().toLocaleString("en-US", { timeZone: "Europe/Berlin" });
+					const serverDate = new Date(serverTime);
+					const serverTimestamp = Math.floor(serverDate.getTime() / 1000);
+					console.log('serverTimestamp:' + serverTimestamp);
+					console.log('liveAuctionsUpdatedAt:' + localStorage.getItem('liveAuctionsUpdatedAt'));
+					if((serverTimestamp - localStorage.getItem('liveAuctionsUpdatedAt')) > 300)
+						var liveAuctionsCounterClass = 'filter: blur(2px);';
+					else
+						var liveAuctionsCounterClass = '';
+
+
+					document.documentElement.style.setProperty('--bar-height', '30px');
+					infoBar.innerHTML = `
+						<div class="info_bar" style="cursor: pointer;" onclick="location.href='https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All'">
+							<span style="${liveAuctionsCounterClass}">${formatNumber(localStorage.getItem('liveAuctions'))} Auctions currently in progress <a href="https://bid.cars/en/search/results?search-type=filters&amp;status=All&amp;type=Automobile&amp;make=All&amp;model=All&amp;year-from=1900&amp;year-to=2026&amp;auction-type=All">Live Auctions</a></span>
+						</div>
+					`;
+				} else {
+					document.documentElement.style.setProperty('--bar-height', '0px');
+					infoBar.innerHTML = ``;
+				}
+			}
+
+			infoBarPaint();
+		</script>
+</header>
